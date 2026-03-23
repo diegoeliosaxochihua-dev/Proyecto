@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>StudyZen Pro</title>
+
+<style>
+
+/* 🌿 FONDO */
+body{
+margin:0;
+font-family:system-ui;
+color:white;
+background:url("fondo.jpg") no-repeat center/cover fixed;
+}
+
+body::before{
+content:"";
+position:fixed;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.5);
+z-index:-1;
+}
+
+/* HEADER */
+header{
+background:url("header.jpg") center/cover;
+padding:20px;
+text-align:center;
+font-size:22px;
+font-weight:bold;
+border-radius:0 0 20px 20px;
+}
+
+/* SECCIONES */
+section{display:none;padding:20px;}
+.active{display:block;}
+
+/* TARJETAS */
+.card{
+background:rgba(255,255,255,0.2);
+backdrop-filter:blur(12px);
+padding:15px;
+border-radius:18px;
+margin:10px 0;
+}
+
+/* BOTONES */
+.btn{
+padding:14px;
+border:none;
+border-radius:14px;
+font-weight:bold;
+margin-top:10px;
+}
+
+.primary{background:#a8e6cf;color:#333;}
+.secondary{background:rgba(255,255,255,0.2);color:white;}
+
+.btn:active{transform:scale(0.95);}
+
+/* FOCUS RING */
+.focusRing{
+width:150px;height:150px;border-radius:50%;
+margin:auto;display:flex;align-items:center;justify-content:center;
+font-size:22px;
+background:conic-gradient(#a8e6cf var(--progress), rgba(255,255,255,0.2) 0);
+}
+
+/* TIMER */
+.timer{text-align:center;font-size:50px;}
+
+/* SONIDOS */
+.sound-group{display:flex;gap:10px;}
+.sound{flex:1;background:rgba(255,255,255,0.2);}
+.activeSound{background:#a8e6cf;color:#333;}
+
+/* NAV */
+nav{
+position:fixed;bottom:10px;left:50%;
+transform:translateX(-50%);
+width:95%;
+display:flex;justify-content:space-around;
+background:rgba(255,255,255,0.2);
+backdrop-filter:blur(10px);
+border-radius:20px;padding:10px;
+}
+
+nav button{
+background:none;border:none;color:white;font-size:18px;
+}
+
+/* INPUT */
+input,select{
+width:100%;padding:10px;margin-top:5px;
+border-radius:10px;border:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>🌿 StudyZen Pro</header>
+
+<!-- HOME -->
+<section id="home" class="active">
+<h2>Hola 👋</h2>
+<p id="mensaje">Hoy tienes 0 sesiones</p>
+
+<div class="focusRing" id="ring">0%</div>
+
+<button class="btn primary" onclick="show('focus')">
+▶ Iniciar sesión
+</button>
+</section>
+
+<!-- PLANIFICADOR -->
+<section id="plan">
+<h2>📅 Planificador</h2>
+
+<div class="card">
+<input id="materia" placeholder="Materia">
+<input id="fecha" type="date">
+<select id="dificultad">
+<option>Relajada</option>
+<option>Difícil</option>
+</select>
+<button class="btn primary" onclick="agregarTarea()">Agregar</button>
+</div>
+
+<div id="lista"></div>
+</section>
+
+<!-- ENFOQUE -->
+<section id="focus">
+<h2>⏱️ Modo Enfoque</h2>
+
+<div class="timer" id="timer">50:00</div>
+
+<div class="card">
+<button class="btn primary" onclick="start()">▶ Iniciar</button>
+<button class="btn secondary" onclick="reset()">⏹ Reset</button>
+
+<div class="sound-group">
+<button class="btn sound" onclick="activar(this)">🌧️</button>
+<button class="btn sound" onclick="activar(this)">☕</button>
+<button onclick="testAudio()">🔊 Probar audio</button>
+</div>
+</div>
+</section>
+
+<!-- ZEN -->
+<section id="zen">
+<h2>🧘 Zen Space</h2>
+
+<div class="card">
+<button class="btn primary" onclick="respirar()">😮‍💨 Respirar</button>
+<p id="respiraTexto"></p>
+</div>
+
+<div class="card">
+<iframe width="100%" height="200"
+src="https://www.youtube.com/embed/2L2lnxIcNmo"
+title="Ejercicio"
+frameborder="0"></iframe>
+</div>
+
+</section>
+
+<!-- STATS -->
+<section id="stats">
+<h2>📊 Estadísticas</h2>
+
+<div class="card">
+<p>Sesiones completadas: <span id="sesiones">0</span></p>
+<p>Racha: <span id="racha">0</span> días</p>
+</div>
+
+</section>
+
+<!-- NAV -->
+<nav>
+<button onclick="show('home')">🏠</button>
+<button onclick="show('plan')">📅</button>
+<button onclick="show('focus')">⏱️</button>
+<button onclick="show('zen')">🧘</button>
+<button onclick="show('stats')">📊</button>
+</nav>
+
+<script>
+
+/* NAVEGACIÓN */
+function show(id){
+document.querySelectorAll("section").forEach(s=>s.classList.remove("active"))
+document.getElementById(id).classList.add("active")
+}
+
+/* PLANIFICADOR */
+let tareas=[]
+
+function agregarTarea(){
+let m=document.getElementById("materia").value
+let f=document.getElementById("fecha").value
+let d=document.getElementById("dificultad").value
+
+if(!m||!f)return
+
+let bloques = d=="Difícil"?5:3
+
+tareas.push({m,f,d,bloques})
+
+render()
+}
+
+function render(){
+let html=""
+tareas.forEach(t=>{
+html+=`
+<div class="card">
+<b>${t.m}</b><br>
+${t.f}<br>
+${t.bloques} sesiones sugeridas
+</div>`
+})
+document.getElementById("lista").innerHTML=html
+document.getElementById("mensaje").innerText="Hoy tienes "+tareas.length+" sesiones"
+}
+
+/* TIMER PRO */
+let tiempo=3000
+let intervalo
+let sesiones=0
+
+function start(){
+clearInterval(intervalo)
+intervalo=setInterval(()=>{
+if(tiempo<=0){
+clearInterval(intervalo)
+sesiones++
+document.getElementById("sesiones").innerText=sesiones
+alert("Descansa 10 min ☕")
+tiempo=600
+start()
+}
+tiempo--
+actualizarTimer()
+},1000)
+}
+
+function actualizarTimer(){
+let m=Math.floor(tiempo/60)
+let s=tiempo%60
+document.getElementById("timer").innerText=
+(m<10?"0":"")+m+":"+(s<10?"0":"")+s
+
+let progreso = ((3000-tiempo)/3000)*100
+document.getElementById("ring").style.setProperty("--progress",progreso+"%")
+document.getElementById("ring").innerText=Math.floor(progreso)+"%"
+}
+
+function reset(){
+tiempo=3000
+actualizarTimer()
+}
+
+/* SONIDOS */
+function activar(btn){
+document.querySelectorAll(".sound").forEach(b=>b.classList.remove("activeSound"))
+btn.classList.add("activeSound")
+}
+
+/* ZEN */
+function respirar(){
+let txt=document.getElementById("respiraTexto")
+let pasos=["Inhala...","Sostén...","Exhala..."]
+let i=0
+
+let inter=setInterval(()=>{
+txt.innerText=pasos[i]
+i++
+if(i>2)clearInterval(inter)
+},1500)
+}
+
+</script>
+<audio id="rainAudio" loop>
+  <source src="lluvia.mp3">
+  </audio>
+<audio id="cafeAudio" loop>
+<source src="cafe.mp3" type="audio/mp3">
+</audio>
+</body>
+</html>
