@@ -1,295 +1,232 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>StudyZen Pro</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
+body{font-family:Arial, sans-serif;margin:0;background:#e8f5e9}
+header{background:#2e7d32;color:white;text-align:center;padding:20px}
 
-/* 🌿 FONDO */
-body{
-margin:0;
-font-family:system-ui;
-color:white;
-background:url("fondo.jpg") no-repeat center/cover fixed;
-}
+nav{background:#1b5e20;padding:10px;text-align:center}
+nav button{margin:5px;padding:10px 15px;border:none;border-radius:6px;background:white;cursor:pointer;font-weight:bold}
 
-body::before{
-content:"";
-position:fixed;
-width:100%;
-height:100%;
-background:rgba(0,0,0,0.5);
-z-index:-1;
-}
+.search-box{text-align:center;margin:15px}
+.search-box input{padding:10px;width:80%;max-width:400px;border-radius:8px;border:1px solid #ccc}
 
-/* HEADER */
-header{
-background:url("header.jpg") center/cover;
-padding:20px;
-text-align:center;
-font-size:22px;
-font-weight:bold;
-border-radius:0 0 20px 20px;
-}
+section{padding:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px}
 
-/* SECCIONES */
-section{display:none;padding:20px;}
-.active{display:block;}
+.card{background:white;border-radius:12px;box-shadow:0 3px 8px rgba(0,0,0,0.2);overflow:hidden;transition:transform .2s}
+.card:hover{transform:scale(1.05)}
 
-/* TARJETAS */
-.card{
-background:rgba(255,255,255,0.2);
-backdrop-filter:blur(12px);
-padding:15px;
-border-radius:18px;
-margin:10px 0;
-}
+.card img{width:100%;height:160px;object-fit:cover}
+.card-content{padding:15px}
 
-/* BOTONES */
-.btn{
-padding:14px;
-border:none;
-border-radius:14px;
-font-weight:bold;
-margin-top:10px;
-}
+h2{color:#2e7d32;margin-top:0}
 
-.primary{background:#a8e6cf;color:#333;}
-.secondary{background:rgba(255,255,255,0.2);color:white;}
+ul{padding-left:18px}
 
-.btn:active{transform:scale(0.95);}
+footer{text-align:center;background:#2e7d32;color:white;padding:10px;margin-top:20px}
 
-/* FOCUS RING */
-.focusRing{
-width:150px;height:150px;border-radius:50%;
-margin:auto;display:flex;align-items:center;justify-content:center;
-font-size:22px;
-background:conic-gradient(#a8e6cf var(--progress), rgba(255,255,255,0.2) 0);
-}
-
-/* TIMER */
-.timer{text-align:center;font-size:50px;}
-
-/* SONIDOS */
-.sound-group{display:flex;gap:10px;}
-.sound{flex:1;background:rgba(255,255,255,0.2);}
-.activeSound{background:#a8e6cf;color:#333;}
-
-/* NAV */
-nav{
-position:fixed;bottom:10px;left:50%;
-transform:translateX(-50%);
-width:95%;
-display:flex;justify-content:space-around;
-background:rgba(255,255,255,0.2);
-backdrop-filter:blur(10px);
-border-radius:20px;padding:10px;
-}
-
-nav button{
-background:none;border:none;color:white;font-size:18px;
-}
-
-/* INPUT */
-input,select{
-width:100%;padding:10px;margin-top:5px;
-border-radius:10px;border:none;
-}
-
+.hidden{display:none}
 </style>
+
+<script>
+function filtrar(tipo){
+ let plantas=document.querySelectorAll('.card');
+ plantas.forEach(p=>{
+  if(tipo==='todas'){
+   p.classList.remove('hidden');
+  }else{
+   if(p.dataset.tipo.includes(tipo)){
+    p.classList.remove('hidden');
+   }else{
+    p.classList.add('hidden');
+   }
+  }
+ });
+}
+
+function buscar(){
+ let input=document.getElementById('buscador').value.toLowerCase();
+ let plantas=document.querySelectorAll('.card');
+
+ plantas.forEach(p=>{
+  let nombre=p.dataset.nombre;
+  if(nombre.includes(input)){
+   p.classList.remove('hidden');
+  }else{
+   p.classList.add('hidden');
+  }
+ });
+}
+</script>
+
 </head>
 
 <body>
 
-<header>🌿 StudyZen Pro</header>
+<header>
+<h1>🌿 Plantas Medicinales</h1>
+<p>Catálogo de plantas naturales utilizadas en remedios tradicionales</p>
+</header>
 
-<!-- HOME -->
-<section id="home" class="active">
-<h2>Hola 👋</h2>
-<p id="mensaje">Hoy tienes 0 sesiones</p>
+<nav>
+<button onclick="filtrar('todas')">Todas</button>
+<button onclick="filtrar('te')">Té / Infusión</button>
+<button onclick="filtrar('jabon')">Jabones</button>
+<button onclick="filtrar('aceite')">Aceites</button>
+</nav>
 
-<div class="focusRing" id="ring">0%</div>
+<div class="search-box">
+<input type="text" id="buscador" placeholder="Buscar planta..." onkeyup="buscar()">
+</div>
 
-<button class="btn primary" onclick="show('focus')">
-▶ Iniciar sesión
-</button>
+<section>
+
+<div class="card" data-tipo="te jabon" data-nombre="hierbabuena">
+<img src="hierbabuena.jpg" alt="codigos de alexandro">
+<div class="card-content">
+<h2>Hierbabuena</h2>
+<p><b>Nombre científico:</b> Mentha spicata</p>
+<p><b>Sirve para:</b> aliviar dolor de estómago y mejorar la digestión.</p>
+<ul>
+<li>🍵 Té digestivo</li>
+<li>🧼 Jabones refrescantes</li>
+<li>🌿 Vapores para congestión</li>
+</ul>
+</div>
+</div>
+
+<div class="card" data-tipo="te jabon" data-nombre="manzanilla">
+<img src="manzanilla.jpg" alt="codigos de alexandro">
+<div class="card-content">
+<h2>Manzanilla</h2>
+<p><b>Nombre científico:</b> Matricaria chamomilla</p>
+<p><b>Sirve para:</b> relajar el cuerpo y ayudar a dormir.</p>
+<ul>
+<li>🍵 Infusión relajante</li>
+<li>🧼 Jabones para piel sensible</li>
+<li>👁 Compresas para ojos</li>
+</ul>
+</div>
+</div>
+
+<div class="card" data-tipo="te aceite jabon" data-nombre="romero">
+<img src="romero.jpg" alt="codigos de alexandro">
+<div class="card-content">
+<h2>Romero</h2>
+<p><b>Nombre científico:</b> Rosmarinus officinalis</p>
+<p><b>Sirve para:</b> mejorar circulación y fortalecer el cabello.</p>
+<ul>
+<li>🍵 Infusión medicinal</li>
+<li>🧴 Aceite capilar</li>
+<li>🧼 Jabón estimulante</li>
+</ul>
+</div>
+</div>
+
+<div class="card" data-tipo="te aceite" data-nombre="jengibre">
+<img src="jengibre.jpg" alt="codigos de alexandro">
+<div class="card-content">
+<h2>Jengibre</h2>
+<p><b>Nombre científico:</b> Zingiber officinale</p>
+<p><b>Sirve para:</b> aliviar gripe y náuseas.</p>
+<ul>
+<li>🍵 Té caliente</li>
+<li>🍯 Mezcla con miel</li>
+<li>🧴 Aceite medicinal</li>
+</ul>
+</div>
+</div>
+
+<div class="card" data-tipo="te jabon aceite" data-nombre="lavanda">
+<img src="lavanda.jpg" alt="codigos de alexandro">
+<div class="card-content">
+<h2>Lavanda</h2>
+<p><b>Nombre científico:</b> Lavandula angustifolia</p>
+<p><b>Sirve para:</b> reducir estrés y ansiedad.</p>
+<ul>
+<li>🍵 Infusión relajante</li>
+<li>🧼 Jabones aromáticos</li>
+<li>🧴 Aceite esencial</li>
+</ul>
+</div>
+</div>
+
+<div class="card" data-tipo="te" data-nombre="tila">
+<img src="tila.jpg" alt="codigos de alexandro">
+<div class="card-content">
+<h2>Tila</h2>
+<p><b>Nombre científico:</b> Tilia cordata</p>
+<p><b>Sirve para:</b> calmar nervios y ansiedad.</p>
+<ul>
+<li>🍵 Té relajante</li>
+<li>🌿 Infusión para dormir</li>
+</ul>
+</div>
+</div>
+
+<div class="card" data-tipo="te" data-nombre="menta">
+<img src="menta.jpg" alt="codigos de alexandro">
+<div class="card-content">
+<h2>Menta</h2>
+<p><b>Nombre científico:</b> Mentha piperita</p>
+<p><b>Sirve para:</b> mejorar digestión y aliviar dolores de cabeza.</p>
+<ul>
+<li>🍵 Infusión digestiva</li>
+<li>🌿 Aromaterapia natural</li>
+</ul>
+</div>
+</div>
+
+<div class="card" data-tipo="aceite jabon" data-nombre="aloe vera">
+<img src="vera.jpg" alt="codigos de alexandro">
+<div class="card-content">
+<h2>Aloe Vera</h2>
+<p><b>Nombre científico:</b> Aloe barbadensis</p>
+<p><b>Sirve para:</b> curar irritaciones y quemaduras de la piel.</p>
+<ul>
+<li>🧴 Gel medicinal</li>
+<li>🧼 Jabones naturales</li>
+</ul>
+</div>
+</div>
+
 </section>
 
-<!-- PLANIFICADOR -->
-<section id="plan">
-<h2>📅 Planificador</h2>
+<footer>
 
-<div class="card">
-<input id="materia" placeholder="Materia">
-<input id="fecha" type="date">
-<select id="dificultad">
-<option>Relajada</option>
-<option>Difícil</option>
-</select>
-<button class="btn primary" onclick="agregarTarea()">Agregar</button>
-</div>
+<h1>🌿 Plantas Medicinales</h1>
+
+<button onclick="mostrarPlantas()">Mostrar plantas</button>
 
 <div id="lista"></div>
-</section>
-
-<!-- ENFOQUE -->
-<section id="focus">
-<h2>⏱️ Modo Enfoque</h2>
-
-<div class="timer" id="timer">50:00</div>
-
-<div class="card">
-<button class="btn primary" onclick="start()">▶ Iniciar</button>
-<button class="btn secondary" onclick="reset()">⏹ Reset</button>
-
-<div class="sound-group">
-<button class="btn sound" onclick="activar(this)">🌧️</button>
-<button class="btn sound" onclick="activar(this)">☕</button>
-<button onclick="testAudio()">🔊 Probar audio</button>
-</div>
-</div>
-</section>
-
-<!-- ZEN -->
-<section id="zen">
-<h2>🧘 Zen Space</h2>
-
-<div class="card">
-<button class="btn primary" onclick="respirar()">😮‍💨 Respirar</button>
-<p id="respiraTexto"></p>
-</div>
-
-<div class="card">
-<iframe width="100%" height="200"
-src="https://www.youtube.com/embed/2L2lnxIcNmo"
-title="Ejercicio"
-frameborder="0"></iframe>
-</div>
-
-</section>
-
-<!-- STATS -->
-<section id="stats">
-<h2>📊 Estadísticas</h2>
-
-<div class="card">
-<p>Sesiones completadas: <span id="sesiones">0</span></p>
-<p>Racha: <span id="racha">0</span> días</p>
-</div>
-
-</section>
-
-<!-- NAV -->
-<nav>
-<button onclick="show('home')">🏠</button>
-<button onclick="show('plan')">📅</button>
-<button onclick="show('focus')">⏱️</button>
-<button onclick="show('zen')">🧘</button>
-<button onclick="show('stats')">📊</button>
-</nav>
 
 <script>
 
-/* NAVEGACIÓN */
-function show(id){
-document.querySelectorAll("section").forEach(s=>s.classList.remove("active"))
-document.getElementById(id).classList.add("active")
+function mostrarPlantas(){
+
+let plantas = [
+"Árnica – se usa para golpes, inflamación y dolores musculares.",
+"Eucalipto – ayuda con problemas respiratorios y congestión.",
+"Diente de león – bueno para la digestión y el hígado.",
+"Valeriana – se usa para relajarse y mejorar el sueño.",
+"Caléndula – ayuda a curar heridas y cuidar la piel",
+];
+
+let resultado = "<ul>";
+
+for(let i=0; i<plantas.length; i++){
+resultado += "<li>" + plantas[i] + "</li>";
 }
 
-/* PLANIFICADOR */
-let tareas=[]
+resultado += "</ul>";
 
-function agregarTarea(){
-let m=document.getElementById("materia").value
-let f=document.getElementById("fecha").value
-let d=document.getElementById("dificultad").value
+document.getElementById("lista").innerHTML = resultado;
 
-if(!m||!f)return
-
-let bloques = d=="Difícil"?5:3
-
-tareas.push({m,f,d,bloques})
-
-render()
-}
-
-function render(){
-let html=""
-tareas.forEach(t=>{
-html+=`
-<div class="card">
-<b>${t.m}</b><br>
-${t.f}<br>
-${t.bloques} sesiones sugeridas
-</div>`
-})
-document.getElementById("lista").innerHTML=html
-document.getElementById("mensaje").innerText="Hoy tienes "+tareas.length+" sesiones"
-}
-
-/* TIMER PRO */
-let tiempo=3000
-let intervalo
-let sesiones=0
-
-function start(){
-clearInterval(intervalo)
-intervalo=setInterval(()=>{
-if(tiempo<=0){
-clearInterval(intervalo)
-sesiones++
-document.getElementById("sesiones").innerText=sesiones
-alert("Descansa 10 min ☕")
-tiempo=600
-start()
-}
-tiempo--
-actualizarTimer()
-},1000)
-}
-
-function actualizarTimer(){
-let m=Math.floor(tiempo/60)
-let s=tiempo%60
-document.getElementById("timer").innerText=
-(m<10?"0":"")+m+":"+(s<10?"0":"")+s
-
-let progreso = ((3000-tiempo)/3000)*100
-document.getElementById("ring").style.setProperty("--progress",progreso+"%")
-document.getElementById("ring").innerText=Math.floor(progreso)+"%"
-}
-
-function reset(){
-tiempo=3000
-actualizarTimer()
-}
-
-/* SONIDOS */
-function activar(btn){
-document.querySelectorAll(".sound").forEach(b=>b.classList.remove("activeSound"))
-btn.classList.add("activeSound")
-}
-
-/* ZEN */
-function respirar(){
-let txt=document.getElementById("respiraTexto")
-let pasos=["Inhala...","Sostén...","Exhala..."]
-let i=0
-
-let inter=setInterval(()=>{
-txt.innerText=pasos[i]
-i++
-if(i>2)clearInterval(inter)
-},1500)
 }
 
 </script>
-<audio id="rainAudio" loop>
-  <source src="lluvia.mp3">
-  </audio>
-<audio id="cafeAudio" loop>
-<source src="cafe.mp3" type="audio/mp3">
-</audio>
+
 </body>
 </html>
